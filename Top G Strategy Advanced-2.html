@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Top G Strategy Advanced</title>
+<meta name="claude:search" content="Documentation for the Top G Strategy Advanced trading rules: TJL levels, choch, ISS, fib confluence, liquidity, candle confirmations and bias. Readers browse sections from a sidebar or search them, in a clean minimal docs layout.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--fg:#09090b;--card:#fff;--mut:#71717a;--line:#e4e4e7;--soft:#f4f4f5;--up:#16a34a;--dn:#dc2626;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#09090b;--fg:#fafafa;--card:#0c0c0f;--mut:#a1a1aa;--line:#27272a;--soft:#18181b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#09090b;--fg:#fafafa;--card:#0c0c0f;--mut:#a1a1aa;--line:#27272a;--soft:#18181b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.7 Geist,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 20px}
+header b{font-size:14px;letter-spacing:-.01em}
+.wrap{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1180px;margin:auto}
+nav{position:sticky;top:57px;height:calc(100vh - 57px);overflow:auto;padding:20px 14px;border-right:1px solid var(--line)}
+nav h4{margin:16px 10px 4px;font-size:13px;font-weight:600}nav h4:first-child{margin-top:0}
+nav a{display:block;padding:4px 10px;border-radius:6px;color:var(--mut);text-decoration:none}nav a:hover{color:var(--fg);background:var(--soft)}nav a.on{color:var(--fg);background:var(--soft);font-weight:500}
+input{width:min(240px,45vw);height:34px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--mut);outline-offset:2px}
+main{padding:32px 48px 80px;max-width:820px;width:100%}.crumb{color:var(--mut);font-size:13px;margin-bottom:8px}
+h1{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.2;margin:0 0 24px}h2{font-size:19px;letter-spacing:-.015em;margin:36px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+li{margin:6px 0}ul,ol{padding-left:20px}li::marker{color:var(--mut)}
+.ex{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px 16px;margin:16px 0;box-shadow:0 1px 2px #0000000d}.ex b:first-child{display:block;font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:16px 0}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-child td{border-bottom:0}th{background:var(--soft);color:var(--mut);font-weight:500}
+button{font:inherit;font-weight:500;height:34px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:8px;cursor:pointer}
+.seg{display:inline-flex;gap:2px;padding:3px;background:var(--soft);border-radius:10px}.seg button{border:0;background:none;color:var(--mut);height:30px}.seg button.on{background:var(--bg);color:var(--fg);box-shadow:0 1px 3px #0002}
+.pats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}figure{margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px}figure svg{width:100%;height:130px}figcaption{font-size:13px;font-weight:500;border-top:1px solid var(--line);padding-top:8px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px}.pager a{border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--fg);text-decoration:none;font-weight:500;flex:1;max-width:48%}.pager a:hover{background:var(--soft)}.pager small{display:block;color:var(--mut);font-weight:400}
+@media(max-width:700px){.wrap{display:block}nav{position:static;height:auto;max-height:35vh;border-right:0;border-bottom:1px solid var(--line)}main{padding:24px 18px 60px}header b{font-size:13px}}
+
+:root{--blue:#0068d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#0a0a0a;--fg:#ededed;--blue:#52a8ff}}
+:root[data-theme=dark]{--bg:#000;--card:#0a0a0a;--fg:#ededed;--blue:#52a8ff}
+body{font-size:15px}header{height:60px;padding:0 24px}header b{font-size:16px;font-weight:600}
+.wrap{max-width:1380px;grid-template-columns:270px minmax(0,1fr) 220px}
+nav{top:60px;height:calc(100vh - 60px);padding:24px 16px}nav h4{margin:24px 10px 8px;font-size:14px}
+nav a{padding:6px 10px}nav a.on,nav a.on:hover{color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent)}
+main{max-width:none;padding:40px 56px 80px}h1{font-size:34px;letter-spacing:-.04em}h2{border:0;font-size:22px;letter-spacing:-.03em;margin-top:40px;padding:0;scroll-margin-top:80px}
+aside{position:sticky;top:60px;align-self:start;padding:40px 16px;font-size:13px}aside button{display:block;border:0;height:auto;padding:4px 0;text-align:left;color:var(--mut);font-weight:400;background:none;font-size:13px}aside button:hover{color:var(--fg)}
+.pager a:hover{background:none;border-color:var(--fg)}.pager a:last-child{text-align:right}
+@media(max-width:1100px){.wrap{grid-template-columns:240px minmax(0,1fr)}aside{display:none}}
+@media(max-width:700px){.wrap{display:block}nav{height:auto}main{padding:24px 18px 60px}header b{font-size:13px}}
+</style></head><body><header><div><b>Top G Strategy Advanced</b><div style="font-size:12px;color:var(--mut);line-height:1.3">MG Bhai Strategy</div></div><input id="q" type="search" placeholder="Search rules  ⌘K" aria-label="Search rules"></header><div class="wrap">
+<nav><div id="links"></div></nav>
+<main id="main"></main><aside id="toc" aria-label="On this page"></aside></div>
+<script>
+const S=[
+['basics','Basics: TJL1 and TJL2',`
+<h2>Validity</h2><ul><li><b>TJL2</b> is valid after one candle closing.</li><li>After one candle closing, TJL1 is <b>not</b> valid yet.</li><li><b>TJL1</b> is valid only when a higher time frame candle also closes above the confirmed high (BOS), or below the confirmed low.</li><li>If the higher time frame candle does not close beyond the confirmed high, don’t play the TJL1. It is a trap.</li></ul>
+<h2>Higher time frame confirmation</h2><div class="tbl"><table><tr><th>BOS on</th><th>Needs a candle closing above the high on</th></tr><tr><td>5 minute</td><td>15 minute</td></tr><tr><td>15 minute</td><td>1 hour</td></tr><tr><td>1 hour</td><td>4 hour</td></tr><tr><td>4 hour</td><td>1 day</td></tr><tr><td>1 day</td><td>1 week</td></tr></table></div>`],
+['choch','Change of character (choch)',`
+<h2>Confirmation</h2><p>Same as TJL1 confirmation. Both criteria are needed:</p><ul><li>2 candle closing, and</li><li>1 higher time frame candle closing under the confirmed low (or over the confirmed high).</li></ul><p>The order doesn’t matter; either can come first. If both are not present, the choch has not formed.</p>
+<div class="tbl"><table><tr><th>2 candle closing on</th><th>Plus 1 candle closing on</th></tr><tr><td>5 minute</td><td>15 minute</td></tr><tr><td>15 minute</td><td>1 hour</td></tr><tr><td>1 hour</td><td>4 hour</td></tr><tr><td>4 hour</td><td>1 day</td></tr><tr><td>1 day</td><td>1 week</td></tr></table></div>
+<div class="ex"><b>Example:</b> 15 minute has a 2 candle closing but there is no 1 hour candle closing yet, and price retraces to the choch level. It won’t play.</div>
+<h2>VVIP change of character: was a level tapped?</h2><ul><li><b>No higher or same time frame level tapped:</b> TJL1 must be valid (higher time frame closing on the break of structure), <i>and</i> the choch criteria (2 candle closing and 1 higher time frame closing) must be met.</li><li><b>Higher or same time frame level tapped:</b> TJL1 does not need to be valid. The 2 candle closing and 1 higher time frame closing are still needed.</li></ul>
+<div class="ex"><b>Example (15 minute choch):</b> if price taps a 1 hour level, TJL1 does not need to be valid. If it taps a lower time frame level such as 5 minute, it does.</div>
+<div class="ex"><b>Example:</b> price hasn’t touched a level on H1, has given a break of structure without a 4 hour candle closing, then gives a choch with a 4 hour candle closing. Price will disrespect all choch levels and give a dual choch.</div>
+<h2>Fake change of character (inducement)</h2><ul><li>An inducement is a choch without a level tap and with an invalid TJL1. Price will take out that inducement, and might form a dual choch.</li><li>This also applies if there is an inducement at the top.</li><li>Play the next TJLs formed (the next structure), but <b>not</b> any choch levels: no QML, SBR or double bottom.</li></ul>`],
+['dual','Dual change of character',`
+<ol><li><b>Choch:</b> 2 candle closing under level 2 is needed. A higher time frame closing under level 2 is <b>not</b> needed.</li><li><b>Dual choch:</b> 2 candle closing and 1 higher time frame candle closing above level 3.</li></ol><ul><li>TJL1 does not need to be valid.</li><li>If the criteria are not met, it is a fake dual choch.</li><li>Never play the first level of a dual choch (double top or double bottom).</li><li>Level 4 in a dual choch is major liquidity.</li></ul>`],
+['iss','ISS: 5 waves',`
+<h2>Which levels to play</h2><ul><li>Never play level 1 or level 2. Only level 3 and level 4.</li><li>Levels 3 and 4 should be in internal structure. Level 5 can be outside.</li><li>To play level 3, it has the same TJL1 criteria (break of structure with higher time frame candle closing).</li><li>The 5th wave is just a high. No 2 candle retracement is required.</li></ul>
+<h2>ISS change of character</h2><p>No higher time frame closing on the break of structure is required; TJL1 does not need to be valid. Only valid choch criteria: 2 candle closing and 1 candle closing under the low, like a normal choch.</p>
+<h2>Validity</h2><ul><li>Sweep under the 0 of an ISS: valid.</li><li>1 candle closing under 0: invalid. The next low becomes 0 (it is just an external break of structure).</li><li>2 candle closing under level 2: level 2 is invalid. Take the next retracement as 1, 2.</li></ul>
+<h2>After an ISS</h2><p>For the structure formed after the ISS, TJL1 needs to be valid (higher time frame candle closing) if you are looking for a change of character. For the ISS itself it does not.</p>`],
+['fib','Fib confluence',`
+<p>To know whether to play a level, we need fib confluence. The level should be under 0.5, our discount or premium.</p>
+<div class="tbl"><table><tr><th>Setup</th><th>Draw the fib</th></tr><tr><td>TJL1</td><td>From TJL2 to current high</td></tr><tr><td>TJL2</td><td>From previous TJL2 to current high</td></tr><tr><td>Structure right after a choch</td><td>From double bottom / double top to current high / low</td></tr><tr><td>ISS</td><td>From 0 to 5</td></tr><tr><td>Levels after ISS</td><td>Same marking as TJL1 and TJL2</td></tr><tr><td>Choch</td><td>From double bottom to wherever the market is</td></tr><tr><td>Dual choch</td><td>From level 4 to the current high; keep continuing until the levels are played</td></tr></table></div>
+<ul><li>If price played a TJL2 and the next TJL2 forms close to it, fib is not required: it is already in discount or premium.</li></ul>
+<h2>Swing fib</h2><p>Only on 4 hour and 1 day: fibs on swings. Price always gives a reaction from these golden zones.</p>
+<h2>Daily candle fib</h2><p>At 7:30 AM GST, mark the daily candle with fib.</p>`],
+['liq','Liquidity',`
+<ul><li>4 hour and 1 day candles have liquidity on their highs and lows.</li><li>Levels above or under that liquidity are high probability.</li><li>If the level is on a wick of the 4 hour or daily candle, wait for a sweep; it is a better probability level.</li></ul>
+<h2>Minor and major liquidity</h2><ul><li>Under every TJL2 there is <b>minor</b> liquidity.</li><li>If price sweeps it (sweeps a TJL2) and forms another break of structure (a new TJL1 and TJL2), there is <b>major</b> liquidity under the new TJL2 zone.</li></ul>`],
+['entry','Confirmation by level',`
+<div class="tbl"><table><tr><th>Level</th><th>Confirmation</th></tr><tr><td>5 minute</td><td>5 minute candle closing (5 minute engulfing)</td></tr><tr><td>15 minute</td><td>15 minute candle closing, 5 minute choch (not suggested) or 30 minute engulfing</td></tr><tr><td>1 hour</td><td>15 minute candle closing, 5 minute choch or 30 minute engulfing. 1 hour engulfing is possible but not suggested</td></tr><tr><td>4 hour</td><td>15 minute choch</td></tr></table></div>
+<h2>When the level is not in fib, or against bias</h2><ul><li>15 minute level not in fib: avoid it.</li><li>1 hour level not in fib: always use a 5 minute choch.</li><li>1 hour level against our bias: use a 5 minute choch.</li><li>4 hour level in fib: the 15 minute choch doesn’t require fib.</li><li>4 hour level not in fib: the 15 minute choch requires fib (double bottom to the top).</li></ul>
+<h2>Special cases</h2><ul><li>A level needs a 5 minute choch but 5 minute is already aligned (e.g. shorting and 5 minute is already bearish): align with a 15 minute level and enter on a 15 minute engulfing.</li><li>If 5 minute and 15 minute levels align, always use the 5 minute candle confirmation.</li></ul>`],
+['candles','Candle confirmations',`
+<div class="seg"><button data-d="1">Bullish (buy)</button><button data-d="-1">Bearish (sell)</button></div><div class="pats" id="pats"></div><p><small>Drawings are illustrations of the definitions, not real price data.</small></p><div id="defs"></div>
+<h2>The 50% rule</h2><p>If the confirmation candle’s body closes below 50% of the candle’s own range (for sells, above it), it is like a rejection candle: avoid it and wait for the next candle confirmation.</p>`],
+['bias','Bias',`
+<ul><li><b>Intraday:</b> look at 15 minute and 1 hour. Both bearish = bearish bias; both bullish = bullish bias. Essentially <b>1 hour is the bias</b>.</li><li>Intraday trades must follow the bias.</li><li><b>Swing:</b> 1 day is the primary bias, but it does not have much of an effect. Example: with a bearish 1 day, you can still play a bullish 4 hour level.</li></ul>`],
+['targets','Targets and filters',`
+<h2>Targets</h2><ul><li>Intraday trades are usually 1:2.</li><li>1 hour TP: to the 15 minute level in fib.</li><li>Swing TP: the next 4 hour level, the swing fib level, or 1:5.</li></ul>
+<h2>Avoid</h2><ul><li>Any trade (swing or intraday) with a range under 1:2.</li><li>Levels too close to each other, e.g. a 4 hour and a daily level.</li></ul>
+<h2>Opposing levels</h2><p>If price taps a 1 day or 4 hour level, opposing 1 hour levels get disrespected.</p>`],
+['extra','Alignment and extra confluence',`
+<h2>Time frame alignment</h2><p>Mainly for confidence and refinement: move from daily down to 5 minute, to your level’s time frame.</p><div class="ex"><b>Example:</b> a 15 minute TJL2 with a 4 hour supply, a 1 hour supply and equal highs or lows has extra chances.</div>
+<h2>Supply and demand</h2><ul><li>An outside candle is always supply or demand.</li><li>A failed supply becomes demand; a failed demand becomes supply (like a breaker block).</li></ul>
+<h2>DXY</h2><p>Additional confirmation: look at momentum and levels when DXY and gold are at similar levels.</p><div class="ex"><b>Example:</b> DXY on a selling level while gold is on a buying level.</div>`]];
+
+const P=[
+['Type 1: Engulfing','Closes above the high of the previous candle.',[[60,40,65,35],[38,75,80,34]]],
+['Type 2: Morning star','First candle; the next can tap the level; a candle sweeps its low; the last closes above the high of both, after the sweep. There can be more than one doji-like candle.',[[70,45,75,40],[45,43,50,36],[44,47,52,24],[47,85,90,44]]],
+['Type 3: Three candle','Strictly 3 candles. The second (middle) candle is bullish and sweeps the low of the first; the third closes above the high of the second. It need not close above the first’s high.',[[75,45,85,40],[42,48,52,25],[47,62,68,44]]],
+['Type 4: Mother candle','A bearish mother candle whose high and low haven’t been swept; a later candle closes above its high. Very trappy.',[[80,30,85,25],[40,55,60,35],[55,48,62,42],[50,92,96,46]]]];
+let dir=1;
+const $=i=>document.getElementById(i);
+function candles(){
+const y=v=>dir>0?110-v:v+10;
+$('pats').innerHTML=P.map(p=>`<figure><svg viewBox="0 0 120 120" role="img" aria-label="${p[0]}">`+p[2].map((c,i)=>{const[o,cl,h,l]=c,x=18+i*27,col=(cl-o)*dir>0?'var(--up)':'var(--dn)';return`<line x1="${x}" x2="${x}" y1="${y(h)}" y2="${y(l)}" stroke="${col}"/><rect x="${x-7}" width="14" y="${Math.min(y(o),y(cl))}" height="${Math.max(2,Math.abs(o-cl))}" fill="${col}"/>`}).join('')+`</svg><figcaption>${p[0]}</figcaption></figure>`).join('');
+const flip=t=>dir>0?t:t.replace(/above|below|high|low|bearish|bullish/g,w=>({above:'below',below:'above',high:'low',low:'high',bearish:'bullish',bullish:'bearish'})[w]);
+$('defs').innerHTML=P.map(p=>`<p><b>${p[0]}.</b> ${flip(p[1])}</p>`).join('');
+document.querySelectorAll('[data-d]').forEach(b=>{b.className=+b.dataset.d===dir?'on':'';b.onclick=()=>{dir=+b.dataset.d;candles()}})}
+const text=s=>(s[1]+' '+s[2].replace(/<[^>]+>/g,' ')+(s[0]=='candles'?P.join(' '):'')).toLowerCase();
+const G={basics:'Structure',fib:'Confluence',entry:'Execution',extra:'Confluence'};
+const groups=[['Structure',['basics','choch','dual','iss']],['Confluence',['fib','liq','extra']],['Execution',['entry','candles','bias','targets']]];
+const order=groups.flatMap(g=>g[1]),get=id=>S.find(x=>x[0]===id),cur=()=>get(location.hash.slice(1))?location.hash.slice(1):order[0];
+function show(){
+const id=cur(),s=get(id),i=order.indexOf(id);
+const pg=(j,l)=>order[j]?`<a href="#${order[j]}"><small>${l}</small>${get(order[j])[1]}</a>`:'<span></span>';
+$('main').innerHTML=`<div class="crumb">${groups.find(g=>g[1].includes(id))[0]} / ${s[1]}</div><h1>${s[1]}</h1>${s[2]}<div class="pager">${pg(i-1,'Previous')}${pg(i+1,'Next')}</div><p style="margin-top:32px;font-size:13px;color:var(--mut)">MG Bhai Strategy. Credits to MG Bhai.</p>`;
+if(id==='candles')candles();
+const hs=[...$('main').querySelectorAll('h2')],t=$('toc');t.innerHTML=hs.length?'<b>On this page</b>':'';
+hs.forEach(h=>{const b=document.createElement('button');b.textContent=h.textContent;b.onclick=()=>h.scrollIntoView();t.appendChild(b)});
+list();scrollTo(0,0)}
+function list(){const q=$('q').value.toLowerCase();
+$('links').innerHTML=groups.map(g=>{const a=g[1].map(get).filter(s=>text(s).includes(q));return a.length?`<h4>${g[0]}</h4>`+a.map(s=>`<a href="#${s[0]}" class="${s[0]===cur()?'on':''}">${s[1]}</a>`).join(''):''}).join('')||'<small>No matching rules. Try another word.</small>'}
+addEventListener('keydown',e=>{if((e.key==='/'&&document.activeElement!==$('q'))||((e.metaKey||e.ctrlKey)&&e.key==='k')){e.preventDefault();$('q').focus()}});
+$('q').oninput=list;onhashchange=show;show();
+</script></body></html>
